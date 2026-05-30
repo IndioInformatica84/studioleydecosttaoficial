@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5845970692343669"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leyde Costta - Depilação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="favi.jpg">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("xvSclg4bLoGsWG5np"); 
+        })();
+    </script>
+
+    <style>
+        :root {
+            --rosa-topo: #882D46; 
+            --rosa-brilho: #D61E5C;
+            --rosa-botao: #DE3163;
+            --verde-sucesso: #28a745;
+            --vermelho-texto: #C2185B;
+            --branco: #FFFFFF;
+            --preto-finalizar: #424242;
+            --dourado: #D4AF37;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #1a050a; 
+        }
+
+        .bg-personalizado {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(rgba(44, 10, 20, 0.8), rgba(44, 10, 20, 0.8)), 
+                        url('foto1.jpg'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4b0a1a 0%, #882D46 50%, #4b0a1a 100%);
+            color: white;
+            padding: 40px 10px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid var(--dourado);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            max-width: 1000px;
+        }
+
+        .header-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--dourado);
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .header-text {
+            text-align: center;
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-family: 'Playfair Display', serif; 
+            font-size: 2.8rem; 
+            font-style: italic;
+            color: var(--dourado);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        header p { 
+            margin: 5px 0 0; 
+            font-size: 1.1rem; 
+            font-weight: 300; 
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card img {
+            width: 100%; height: 160px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;
+            border-bottom: 3px solid var(--rosa-topo);
+        }
+
+        .card-title { font-weight: 600; font-size: 0.95rem; height: 40px; display: flex; align-items: center; justify-content: center; }
+        .price { color: var(--vermelho-texto); font-weight: 700; font-size: 1.1rem; display: block; margin-bottom: 12px; }
+
+        .btn-add {
+            background-color: var(--rosa-botao);
+            color: white; border: none; padding: 10px 0; width: 85%; border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+
+        .selected { background-color: var(--verde-sucesso) !important; }
+
+        .btn-finalizar-area { text-align: center; padding: 40px 0; position: relative; z-index: 5; }
+        .btn-finalizar-trigger {
+            background-color: var(--dourado);
+            color: #000; border: none; padding: 15px 50px; border-radius: 10px; font-weight: 700; cursor: pointer; text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transition: 0.3s;
+        }
+        .btn-finalizar-trigger:hover { transform: scale(1.05); background-color: #e5be47; }
+
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.98);
+            width: 90%;
+            max-width: 420px;
+            border-radius: 25px;
+            border: none;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInScale 0.4s ease-out;
+        }
+
+        .modal-content::before {
+            content: "";
+            display: block;
+            height: 8px;
+            background: linear-gradient(90deg, var(--dourado), var(--rosa-topo), var(--dourado));
+        }
+
+        .modal-inner { padding: 30px 20px; }
+
+        #lista-resumo div {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #444;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        #valor-total-destaque {
+            color: var(--rosa-brilho);
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .form-grupo {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .form-grupo label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--rosa-topo);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .form-grupo input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #eee;
+            background: #fdfdfd;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-grupo input:focus {
+            outline: none;
+            border-color: var(--rosa-brilho);
+            box-shadow: 0 0 10px rgba(214, 30, 92, 0.15);
+        }
+
+        #success-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #ffffff 0%, #fff5f8 100%);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            z-index: 2000;
+            text-align: center;
+            border: 2px solid var(--rosa-brilho);
+            width: 85%;
+            max-width: 350px;
+            animation: fadeInScale 0.5s ease-out;
+        }
+
+        #success-box .icon-check {
+            font-size: 60px;
+            color: var(--verde-sucesso);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        #success-box h3 {
+            color: var(--rosa-topo);
+            font-family: 'Playfair Display', serif;
+            margin: 10px 0;
+            font-size: 1.5rem;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translate(-50%, -45%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            .header-content { flex-direction: column; gap: 15px; }
+            .header-photo { width: 80px; height: 80px; }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<audio id="musicaFundo" loop>
+    <source src="https://stream.vagalume.fm/hls/1487701935336993/aac.m3u8" type="application/x-mpegURL">
+    <source src="https://stream.vagalume.fm/hls/1487701935336993/aac.m3u8" type="audio/mpeg">
+</audio>
+
+<div class="bg-personalizado"></div>
+
+<header>
+    <div class="header-content">
+        <img src="foto2.jpg" alt="Foto Esquerda" class="header-photo">
+        <div class="header-text">
+            <h1>Leyde Costta</h1>
+            <p>Depilação e Estética Profissional</p>
+        </div>
+        <img src="foto3.jpg" alt="Foto Direita" class="header-photo">
+    </div>
+</header>
+
+<div class="container" id="grid"></div>
+
+<div class="btn-finalizar-area">
+    <button class="btn-finalizar-trigger" onclick="abrirResumo()">Finalizar Agendamento</button>
+</div>
+
+<div class="modal-overlay" id="overlay">
+    <div class="modal-content">
+        <div class="modal-inner">
+            <h2 style="color:var(--vermelho-texto); font-family: 'Playfair Display', serif; margin-top:0;">Resumo de Agendamento</h2>
+            
+            <div id="lista-resumo" style="margin-bottom: 20px; max-height: 200px; overflow-y: auto; padding-right: 5px;"></div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <span style="font-weight:600; color: #777;">Valor Total</span>
+                <span id="valor-total-destaque">R$ 0,00</span>
+            </div>
+
+            <div class="form-grupo">
+                <label for="cliente-nome">Seu Nome</label>
+                <input type="text" id="cliente-nome" placeholder="Como deseja ser chamada?">
+            </div>
+            <div class="form-grupo">
+                <label for="cliente-whatsapp">Seu WhatsApp</label>
+                <input type="tel" id="cliente-whatsapp" placeholder="(00) 00000-0000">
+            </div>
+
+            <button class="btn-add" style="width:100%; padding:18px; margin-top: 10px; font-size: 1rem; letter-spacing: 1px;" onclick="confirmarAgendamento()">CONFIRMAR AGORA</button>
+            <button onclick="fecharResumo()" style="background:none; border:none; text-decoration:none; cursor:pointer; color:#999; margin-top: 15px; font-size: 0.8rem; display: block; width: 100%;">VOLTAR AO CATÁLOGO</button>
+        </div>
+    </div>
+</div>
+
+<div id="success-box">
+    <span class="icon-check">✦</span>
+    <h3>Agendamento Enviado com sucesso!</h3>
+    <p style="color: #666; font-size: 0.9rem; line-height: 1.5;">Aguarde uma confirmação via WhatsApp!</p>
+</div>
+
+<script>
+    const servicos = [
+        {n: "Remoções de Sinais a partir de", p: 30.00, i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3oRVdfm2cv1xPOlSNQsk17T00bDVFxdejiBJo-nHF6X5RIWfa"},
+        {n: "Limpeza de Pele (sessão) a partir de", p: 90.00, i: "https://proesteticaoficial.com.br/wp-content/uploads/2024/03/5-1-1.png"},
+        {n: "Massagem (sessão) a partir de ", p: 90.00, i: "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSwjDhhw-PHp1HuELffvj_f31KjCEMaYfv3Eb9mIcuuB2sO-mw-"},
+        {n: "Banho de Lua", p: 70.00, i: "https://salaorebeccaweber.wordpress.com/wp-content/uploads/2012/09/banho_de_lua_imag_1.jpg"},
+        {n: "Manicure/Pedicure a partir de ", p: 40.00, i: "https://img.freepik.com/fotos-premium/manicure-e-pedicure_199352-47.jpg?semt=ais_hybrid&w=740&q=80"},
+        {n: "Spa dos Pés + Pedicure", p: 70.00, i: "https://a-static.mlcdn.com.br/420x420/repos-amaciante-cuticulas-calosidade-liq-500ml/olistplus/opm0gzbecerrws6p/be41380c052ccae7aadf6044cdd9d087.jpeg"},
+        {n: "Pump-Up sessão de 30 minutos", p: 50.00, i: "https://http2.mlstatic.com/D_NQ_NP_807057-MLB40863988105_022020-O.webp"},
+        {n: "Alongamento de cilios a partir de", p: 35.00, i: "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSM1K9sVtqs30n85TjAz9Qfa3V57mibIrEt0wbiFp2nqkUaXN4J"},
+        {n: "Axilas", p: 25.00, i: "https://dradanielafigueiredo.com.br/wp-content/uploads/2017/07/axilas.png"},
+        {n: "Sobrancelhas", p: 25.00, i: "https://i.pinimg.com/originals/cb/c3/3c/cbc33cf588dace6a77e9578ff3e8ce76.jpg"},
+        {n: "Buço + Queixo", p: 20.00, i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn_LZPrTBJS38vr9kzR7Od4tRJKD5cNnzROw&s"},
+        {n: "Nariz", p: 15.00, i: "https://s2.glbimg.com/BrWoGCLHCGsTpMyp4_8mFfjdhB4=/smart/e.glbimg.com/og/ed/f/original/2020/12/15/adriana.jpg"},
+        {n: "Meia Perna", p: 30.00, i: "https://panfleteria.sfo2.digitaloceanspaces.com/uploads/ofertas/img/09-Desconto-em-Mechas-Californianas-no-Esplendida-Salon-em-Fortaleza_2.jpg"},
+        {n: "Perna Inteira", p: 50.00, i: "https://www.dermaclub.com.br/on/demandware.static/-/Sites-dermaclub-br-Library/pt_BR/dwab6fa6e8/depilacao-com-cera.jpg"},
+        {n: "Virilha + Perianal", p: 70.00, i: "https://static.wixstatic.com/media/56ddc7_ed86154d9bc04046bbf02ab0cd36bf57~mv2.png/v1/fill/w_560,h_622,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/56ddc7_ed86154d9bc04046bbf02ab0cd36bf57~mv2.png"},
+        {n: "Depilação Facial Total", p: 60.00, i: "https://coisasdediva.wordpress.com/wp-content/uploads/2018/02/depilacao-facial-4.jpg"}
+    ];
+
+    let carrinho = new Map();
+    const grid = document.getElementById('grid');
+
+    servicos.forEach((s, index) => {
+        grid.innerHTML += `
+            <div class="card">
+                <img src="${s.i}" alt="${s.n}">
+                <div class="card-title">${s.n}</div>
+                <span class="price">R$ ${s.p.toFixed(2).replace('.',',')}</span>
+                <button class="btn-add" id="btn-${index}" onclick="toggleService(${index})">Agendar</button>
+            </div>
+        `;
+    });
+
+    function toggleService(index) {
+        const btn = document.getElementById('btn-' + index);
+        if (carrinho.has(index)) {
+            carrinho.delete(index);
+            btn.classList.remove('selected');
+            btn.innerText = "Agendar";
+        } else {
+            carrinho.set(index, servicos[index]);
+            btn.classList.add('selected');
+            btn.innerText = "✓ Agendado";
+        }
+    }
+
+    function abrirResumo() {
+        if(carrinho.size === 0) return alert("Selecione pelo menos um serviço!");
+        let total = 0;
+        const lista = document.getElementById('lista-resumo');
+        lista.innerHTML = "";
+        carrinho.forEach(item => {
+            total += item.p;
+            lista.innerHTML += `<div><span>${item.n}</span><strong>R$ ${item.p.toFixed(2).replace('.',',')}</strong></div>`;
+        });
+        document.getElementById('valor-total-destaque').innerText = "R$ " + total.toFixed(2).replace('.',',');
+        document.getElementById('overlay').style.display = 'flex';
+    }
+
+    function fecharResumo() { document.getElementById('overlay').style.display = 'none'; }
+
+    function confirmarAgendamento() {
+        const nome = document.getElementById('cliente-nome').value;
+        const whatsapp = document.getElementById('cliente-whatsapp').value;
+
+        if(!nome || !whatsapp) {
+            alert("Por favor, preencha seu nome e WhatsApp para continuarmos!");
+            return;
+        }
+
+        let resumoTexto = `Cliente: ${nome}\nWhatsApp: ${whatsapp}\n\nServiços:\n`;
+        let total = 0;
+        carrinho.forEach(item => {
+            resumoTexto += `- ${item.n}: R$ ${item.p.toFixed(2).replace('.', ',')}\n`;
+            total += item.p;
+        });
+        resumoTexto += `\nTotal: R$ ${total.toFixed(2).replace('.', ',')}`;
+
+        emailjs.send("service_567uj6v", "template_pv80ida", {
+            title: "Novo Agendamento - Leyde Costta",
+            message: resumoTexto,
+            email: "studioleydecostta@gmail.com",
+        }).then(function(response) {
+           console.log('Sucesso!', response.status, response.text);
+        }, function(error) {
+           console.log('Erro no envio:', error);
+        });
+
+        document.getElementById('overlay').style.display = 'none';
+        document.getElementById('success-box').style.display = 'block';
+        
+        // Tempo alterado para 3000ms (3 segundos)
+        setTimeout(() => { 
+            location.reload(); 
+        }, 3000);
+    }
+
+    function iniciarMusica() {
+        const audio = document.getElementById('musicaFundo');
+        audio.play().then(() => {
+            window.removeEventListener('scroll', iniciarMusica);
+            window.removeEventListener('click', iniciarMusica);
+            window.removeEventListener('touchstart', iniciarMusica);
+        }).catch(err => console.log("Aguardando interação..."));
+    }
+
+    window.addEventListener('scroll', iniciarMusica);
+    window.addEventListener('click', iniciarMusica);
+    window.addEventListener('touchstart', iniciarMusica);
+</script>
+</body>
+</html>
